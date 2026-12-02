@@ -1,0 +1,737 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head>
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge"><title> Report</title><style type="text/css">
+					body {font-family:VERDANA;color:#161617}
+					img {margin-right:5px;}
+					img.expandCollapseAll{width:26px; height:28px; border-style:none; cursor:pointer;}
+					img.expandCollapse{border-style:none; cursor:pointer}
+					table.uutTable{min-width: 30%; width: auto;font-size: 70%;}
+					table.uutTable td, th, tr{white-space:nowrap;padding:0.5em;vertical-align:text-top}
+					table.batchTable{width:80%;font-size: 70%;border-width:0.13em;border-style:solid;border-color:#D3D5D6;border-collapse:collapse;}
+					table.batchTable td, th, tr{border-width:1px;border-style:solid;border-color:#D3D5D6;white-space:normal;padding:0.5em;vertical-align:text-top;border-collapse:collapse;}
+					table.uutHrefTable{width:80%;font-size: 70%;border-width:0.13em;border-color:#D3D5D6;border-collapse:collapse;border-style:solid;}
+					table.uutHrefTable td, th, tr{border-width:0.13em;border-color:silver;border-collapse:collapse;border-style:solid;padding:0.5em;text-align:center;}
+					table.stepTable{width:auto;max-width:95%;font-size:70%;border-width:0.13em;border-color:#D3D5D6;border-collapse:collapse;border-style:solid;}
+					table.stepTable td, th, tr{width:auto;border-width:0.13em;border-color:#D3D5D6;border-collapse:collapse;border-style:solid;padding:0.5em;text-align:left;}					
+					hr.headerSeparator{text-align:left;height:0px;width:90%;margin-left:0px;border: none; border-bottom: 1px solid #D3D5D6}
+					hr.uutSeparator{text-align:left;height:0px;width:90%;margin-left:0px;color:#D3D5D6; border: none; border-bottom: 1px solid rgb(174, 176, 179)}
+					hr.batchSeparator{text-align:center;height:1px;width:90%;}
+					table.criticalFailureTable{width:50%;font-size: 70%;border-width:1px;border-style:solid;border-color:#D3D5D6;border-collapse:collapse;}
+					table.criticalFailureTable td, th{border-width:1px;border-style:solid;border-color:#D3D5D6;border-collapse:collapse;white-space:nowrap;padding:0.4em;vertical-align:text-top;}
+					table.criticalFailureTable td {text-align:left;}
+					table.criticalFailureTable th {text-align:center;}
+					span.stepText{font-size:94%;}
+					tr.hidden{display:none;}
+					img{margin:0px;padding:0px;}
+					</style><script type="text/javascript">
+					//		
+					var gStylesheetpath = "";	
+					/** A function to initialize the global variable with the stylesheet path**/	
+					setStylesheetPath = function(path)
+					{
+						gStylesheetpath = path;
+					}	
+					/** A function to return the image path depending on whether the file was packed using the XMLPack utility.
+					**/	
+					getImageAbsolutePath = function(imageFileName)
+					{
+						var path ="";	
+						path = gStylesheetpath +  imageFileName;
+						return path;	
+					}
+
+					var gExpandCollapseState = "collapsed";
+
+					/** An array cache of all divs in HTML body, this will calculate all expand collapse divs once and 
+					 store in this global array so that performance is improved for expand/collapse actions from second time**/
+					var gExpandCollapseImagesArray; 
+
+
+					/**Apply Expand/Collapse functionality for image element, this will be called by onClick event of img element
+					**/
+					expandCollapse = function(event)
+					{
+						var imgElem = event.target || event.srcElement;			
+						expandCollapseImageDiv(imgElem);
+					}
+
+					/**Apply Expand/Collapse functionality for div element which contains imgElem
+						imgElem - DOM object of img element
+					**/
+					expandCollapseImageDiv = function(imgElem)
+					{
+						var id = imgElem.className;
+						var expCollDiv = document.getElementById(id);
+						if(expCollDiv)
+						{
+							var imgSrc = imgElem.src;
+							var indexOfLastSlash  = imgSrc.lastIndexOf('/') + 1;
+							var imgPath = imgSrc.slice(0,indexOfLastSlash);
+							var imgName = imgSrc.slice(indexOfLastSlash);
+							if(expCollDiv.className == "expanded")
+							{
+								expCollDiv.className="collapsed";
+								expCollDiv.style.display="none";
+								imgName = imgName.replace("minus","plus");
+							}	
+							else
+							{
+								expCollDiv.className="expanded";
+								expCollDiv.style.display="block";
+								imgName = imgName.replace("plus","minus");
+							}	
+							imgElem.src=imgPath+imgName;
+						}
+					}
+
+					/**Change classname for DIV element, so that it is visible and expanded
+						imgElem - DOM object of img element
+					**/
+					expandImageDiv = function(imgElem)
+					{
+						var id = imgElem.className;
+						var expCollDiv = document.getElementById(id);
+						if(expCollDiv)
+						{
+							var imgSrc = imgElem.src;
+							var indexOfLastSlash  = imgSrc.lastIndexOf('/') + 1;
+							var imgPath = imgSrc.slice(0,indexOfLastSlash);
+							var imgName = imgSrc.slice(indexOfLastSlash);
+							expCollDiv.className="expanded";
+							expCollDiv.style.display="block";
+							imgName = imgName.replace("plus","minus");					
+							imgElem.src=imgPath+imgName;
+						}
+					}
+					/**Change classname for DIV element, so that it is hidden and collapsed
+						imgElem - DOM object of img element
+					**/
+					collapseImageDiv = function(imgElem)
+					{
+						var id = imgElem.className;
+						var expCollDiv = document.getElementById(id);
+						if(expCollDiv)
+						{
+							var imgSrc = imgElem.src;
+							var indexOfLastSlash  = imgSrc.lastIndexOf('/') + 1;
+							var imgPath = imgSrc.slice(0,indexOfLastSlash);
+							var imgName = imgSrc.slice(indexOfLastSlash);
+							expCollDiv.className="collapsed";
+							expCollDiv.style.display="none";
+							imgName = imgName.replace("minus","plus");	
+							imgElem.src=imgPath+imgName;
+						}
+					}
+					/**
+					* @constructor
+					*/
+					ImgCollection = function(imgArray) { this.imgArray= imgArray; 	this.state = "expanded"; };
+					
+					/** A High level expand/collapse function which will expand or collapse all the DIVs in HTML body 
+					**/
+					expandCollapseAll = function(event)
+					{
+						var rootImgElem = event.target || event.srcElement;		
+						var uniqueDivId = 	rootImgElem.className;
+						if(!gExpandCollapseImagesArray)
+						{
+							gExpandCollapseImagesArray =  new Array();
+						}						
+						if(!gExpandCollapseImagesArray[uniqueDivId])
+						{
+							var divElement = document.getElementById(uniqueDivId);						
+							gExpandCollapseImagesArray[uniqueDivId] = new ImgCollection(divElement.getElementsByTagName("img"));
+						}
+						var expandCollapseState = gExpandCollapseImagesArray[uniqueDivId].state;
+						var expandCollapseImagesArray = gExpandCollapseImagesArray[uniqueDivId].imgArray;
+						if (expandCollapseState == "expanded")
+						{
+							for(var i=0; i<expandCollapseImagesArray.length;++i)
+							{
+								var imgElem = expandCollapseImagesArray[i];
+								if (imgElem.className == "trExpanded")
+									collapseTRImg(imgElem);
+								else
+									collapseImageDiv(imgElem);
+							}
+							rootImgElem.src =getImageAbsolutePath("plus.png");
+							collapseImageDiv(rootImgElem);
+							expandCollapseState="collapsed";
+						}
+						else
+						{
+							for(var i=0; i<expandCollapseImagesArray.length;++i)
+							{
+								var imgElem = expandCollapseImagesArray[i];
+								if (imgElem.className == "trExpanded")
+									expandTRImg(imgElem);
+								else
+									expandImageDiv(imgElem);
+							}
+							rootImgElem.src =getImageAbsolutePath("minus.png");
+							expandImageDiv(rootImgElem);
+							expandCollapseState="expanded";
+						}
+						gExpandCollapseImagesArray[uniqueDivId].state = expandCollapseState;
+					}
+					
+					/** A expand function to expand all divisions during PDF Generation
+					**/
+					expandAll = function()
+					{
+						if(!gExpandCollapseImagesArray)
+						{
+							gExpandCollapseImagesArray =  new Array();
+						}
+						
+						var imgElems = document.getElementsByTagName("img");
+						
+						for (var i=0; i<imgElems.length; ++i)
+						{
+							var uniqueDivId = imgElems[i].className;
+							if (uniqueDivId.startsWith("MainSequence_"))
+							{
+								if(!gExpandCollapseImagesArray[uniqueDivId])
+								{
+									var divElement = document.getElementById(uniqueDivId);						
+									gExpandCollapseImagesArray[uniqueDivId] = new ImgCollection(divElement.getElementsByTagName("img"));
+								}
+								
+								var expandCollapseState = imgElems[i].state;
+								var expandCollapseImagesArray = gExpandCollapseImagesArray[uniqueDivId].imgArray;
+								
+								for(var j=0; j<expandCollapseImagesArray.length;++j)
+								{
+									var imgElem = expandCollapseImagesArray[j];
+									if (imgElem.className == "trExpanded")
+										expandTRImg(imgElem);
+									else
+										expandImageDiv(imgElem);
+								}
+								imgElems[i].src =getImageAbsolutePath("minus.png");
+								expandImageDiv(imgElems[i]);
+								expandCollapseState="expanded";
+								imgElems[i].state = expandCollapseState;
+								imgElems[i].alt = "";
+							}
+						}
+					}
+					
+					/** A High level expand function which will expand all the DIVs in HTML body 
+					**/
+					expandAllTables = function(event)
+					{
+						var anchorElement = event.target || event.srcElement;	
+						if (anchorElement)
+						{
+							var anchorHref = anchorElement.href;
+							var uniqueDivId = 	anchorElement.className;
+							var rootImgElem = document.getElementById(uniqueDivId +'img');	
+							if(!gExpandCollapseImagesArray)
+							{
+								gExpandCollapseImagesArray =  new Array();
+							}		
+							if(!gExpandCollapseImagesArray[uniqueDivId])
+							{
+								var divElement = document.getElementById(uniqueDivId);						
+								gExpandCollapseImagesArray[uniqueDivId] = new ImgCollection(divElement.getElementsByTagName("img"));
+							}
+							var expandCollapseImagesArray = gExpandCollapseImagesArray[uniqueDivId].imgArray;
+							for(var i=0; i<expandCollapseImagesArray.length;++i)
+							{
+								var imgElem = expandCollapseImagesArray[i];
+								if (imgElem.className != "trExpanded")
+									expandImageDiv(imgElem);
+							}
+							rootImgElem.src =getImageAbsolutePath("minus.png");
+							expandImageDiv(rootImgElem);		
+							gExpandCollapseImagesArray[uniqueDivId].state = "expanded";
+							window.location.href = anchorHref; 
+						}
+							return false;
+					}	
+
+					expandTable = function(event)
+					{
+						var anchorElement = event.target || event.srcElement;		
+						var anchorHref = anchorElement.href;
+						var indexOfHash = anchorHref.lastIndexOf('#');
+						var id = anchorHref.substring(indexOfHash + 1);
+						var tableElement = document.getElementById(id);
+						var parentElement = tableElement.parentNode;
+						while(parentElement.tagName != "BODY")
+						{
+							if(parentElement.tagName=='DIV' && parentElement.className=='collapsed')
+							{
+								var imgElem = parentElement.parentNode.getElementsByTagName("IMG")[0];
+								var imgSrc = imgElem.src;
+								var indexOfLastSlash  = imgSrc.lastIndexOf('/') + 1;
+								var imgPath = imgSrc.slice(0,indexOfLastSlash);
+								var imgName = imgSrc.slice(indexOfLastSlash);
+								parentElement.className="expanded";
+								imgName = imgName.replace("plus","minus");					
+								imgElem.src=imgPath+imgName;
+							}
+							parentElement = parentElement.parentNode;
+						}
+						window.location.href = anchorHref;
+						return false;
+					}
+					
+				/** Functions to expand collapse tr elements **/
+				var kExpandedState = 1;
+				var kCollapsedState = 0;
+				expandCollapseTR = function(event)
+				{
+					var imgElem = event.target || event.srcElement;			 
+					if (imgElem)
+					{
+						expandCollapseTRImg(imgElem);
+					}
+				}
+				expandCollapseTRImg  = function(imgElem)
+				{
+					var trElem	= imgElem.parentNode.parentNode;
+					if(trElem)
+					{
+						var expCollState = getStateFromTRElement(trElem);
+						if (expCollState == kCollapsedState)
+						{
+							expandNestedRows(trElem);
+							setStateOfTR(trElem, kExpandedState);
+							setImageToMinus(imgElem);
+						}
+						else if (expCollState == kExpandedState)
+						{
+							collapseNestedRows(trElem);
+							setStateOfTR(trElem, kCollapsedState);
+							setImageToPlus(imgElem);
+						}
+					}
+				}
+				expandTRImg  = function(imgElem)
+				{
+					var trElem	= imgElem.parentNode.parentNode;
+					if(trElem)
+					{
+						expandNestedRows(trElem);
+						setStateOfTR(trElem, kExpandedState);
+						setImageToMinus(imgElem)
+					}
+				}
+				collapseTRImg  = function(imgElem)
+				{
+					var trElem	= imgElem.parentNode.parentNode;
+					if(trElem)
+					{
+						collapseNestedRows(trElem);
+						setStateOfTR(trElem, kCollapsedState);
+						setImageToMinus(imgElem);
+					}
+				}
+				getStateFromTRElement = function(trElem)
+				{
+					var className = trElem.className;
+					var state = kExpandedState;
+					var splitData = className.split(' ');
+					if(splitData.length >= 3)
+					{
+						state = parseInt(splitData[2].split(':')[1],10)
+					}
+					return state;
+				}
+				getLevelFromTRElement = function(trElem)
+				{
+					var className = trElem.className;
+					var level = -1;
+					var splitData = className.split(' ');
+					if(splitData.length >= 2)
+					{
+						level = parseInt(splitData[1].split(':')[1],10)
+					}
+					return level;
+				}
+				setVisibiltyOfTR = function(trElem, visibility)
+				{
+					var className = trElem.className;
+					var splitData = className.split(' ');
+					if(splitData.length >= 3)
+					{
+						splitData[0] = visibility;
+						trElem.className = splitData.join(' ');
+					}					
+				}
+				setStateOfTR = function(trElem, state)
+				{
+					var className = trElem.className;
+					var splitData = className.split(' ');
+					if(splitData.length >= 3)
+					{
+						splitData[2] = 'state:' + state;
+						trElem.className = splitData.join(' ');
+					}					
+				}
+				setImageToPlus = function(imgElem)
+				{
+					var imgSrc = imgElem.src;
+					var indexOfLastSlash  = imgSrc.lastIndexOf('/') + 1;
+					var imgPath = imgSrc.slice(0,indexOfLastSlash);
+					var imgName = imgSrc.slice(indexOfLastSlash);
+					imgName = imgName.replace("minus","plus");
+					imgElem.src=imgPath+imgName;
+				}
+				setImageToMinus = function(imgElem)
+				{
+					var imgSrc = imgElem.src;
+					var indexOfLastSlash  = imgSrc.lastIndexOf('/') + 1;
+					var imgPath = imgSrc.slice(0,indexOfLastSlash);
+					var imgName = imgSrc.slice(indexOfLastSlash);
+					imgName = imgName.replace("plus","minus");
+					imgElem.src=imgPath+imgName;
+				}
+				collapseNestedRows = function(trElem)
+				{					
+					var currLevel = getLevelFromTRElement(trElem);
+					trElem = trElem.nextSibling;
+					while (trElem)
+					{
+						if (trElem.nodeName == "TR" || trElem.nodeName == "tr")
+						{
+							var nextLevel = getLevelFromTRElement(trElem);
+							if (nextLevel > currLevel)
+								setVisibiltyOfTR(trElem, "hidden");
+							else
+								break;
+						}
+						trElem =  trElem.nextSibling;
+					}
+				}
+				expandNestedRows = function(trElem)
+				{
+					var currLevel = getLevelFromTRElement(trElem);
+					var makeVisible = true;
+					var level = -1;
+					trElem = trElem.nextSibling;
+					while (trElem)
+					{
+						if (trElem.nodeName == "TR" || trElem.nodeName == "tr")
+						{
+							var nextLevel = getLevelFromTRElement(trElem);
+							if (nextLevel > currLevel)
+							{
+								var state = getStateFromTRElement(trElem);
+								if (makeVisible == true)
+								{
+									if (state == kCollapsedState)
+									{
+										level = nextLevel;
+										makeVisible = false;
+									}
+									setVisibiltyOfTR(trElem, "visible");
+								}
+								else if(nextLevel <= level)
+								{
+									level = -1;
+									makeVisible = true;
+									if (state == kCollapsedState)
+									{
+										level = nextLevel;
+										makeVisible = false;
+									}
+									setVisibiltyOfTR(trElem, "visible");
+								}							 
+							}
+							else
+								break;
+						}
+						trElem = trElem.nextSibling;
+					}
+				}
+				//Perform any initialization in this method and add dynamic event handlers here	
+					init = function(path)
+					{																	
+						setStylesheetPath(path);
+					}
+						//</script>
+<link rel="stylesheet" href="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/TSGraphStyle.css" />
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/GraphDataLayout.js"></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/jquery/dist/jquery.min.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/engineering-flot/lib/jquery.event.drag.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/engineering-flot/lib/jquery.mousewheel.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/engineering-flot/dist/es5/jquery.flot.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/flot-cursors-plugin/dist/es5/jquery.flot.cursors.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/ni-data-types/dist/es5-minified/ni-data-types.min.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/flot-charting-plugin/dist/es5/jquery.flot.charting.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/flot-intensitygraph-plugin/jquery.flot.intensitygraph.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/three/build/three.min.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/flot-glplotter-plugin/jquery.flot.glplotter.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/webcomponents-lite/webcomponents-lite.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/@jqwidgets/jqx-element/source-minified/jqxelement-polyfills.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/@jqwidgets/jqx-element/source-minified/jqxelement.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/ni-webcharts/dist/es5-minified/element.min.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/ni-webcharts/dist/es5-minified/webcharts.min.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/ni-webcharts-legends/dist/es5-minified/webcharts-legends.min.js" ></script>
+<script defer type="text/javascript" src="file:///C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/GraphControl/node_modules/ni-webcharts/dist/es5-minified/element_registration.min.js" ></script>
+</head><body onload=" init('C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/');"><h2 style="font-weight:normal;">BATCH REPORT</h2><table class="batchTable"><tr><td style="font-weight:normal;">STATION ID</td><td>LAPTOP-RKO6PJEM</td></tr><tr><td style="font-weight:normal;">BATCH SERIAL NUMBER</td><td>B0</td></tr><tr><td style="font-weight:normal;">DATE</td><td>Saturday, November 28, 2026</td></tr><tr><td style="font-weight:normal;">TIME</td><td>21:54:04</td></tr><tr><td style="font-weight:normal;">OPERATOR</td><td>administrator</td></tr></table><br><table class="uutHrefTable"><tr style="font-weight:normal;"><td>TEST SOCKET</td><td>UUT SERIAL NUMBER</td><td>UUT RESULT</td></tr><tr><td>0</td><td><a href = "#0-2026-11-28T21:54:04.788" >01</a></td><td style="color:">Passed</td></tr><tr><td>1</td><td><a href = "#1-2026-11-28T21:54:04.788" >02</a></td><td style="color:">Passed</td></tr><tr><td>2</td><td><a href = "#2-2026-11-28T21:54:04.790" >03</a></td><td style="color:">Failed</td></tr><tr><td>3</td><td><a href = "#3-2026-11-28T21:54:04.790" >04</a></td><td style="color:">Passed</td></tr></table><br><h2 style="font-weight:normal;">END BATCH REPORT</h2><hr class="batchSeparator"><h2 style="font-weight:normal;">UUT REPORT</h2><a name="0-2026-11-28T21:54:04.788"></a><table class="uutTable"><tr><td style="font-weight:normal;">STATION ID</td><td>LAPTOP-RKO6PJEM</td></tr><tr><td style="font-weight:normal;">BATCH SERIAL NUMBER</td><td>B0</td></tr><tr><td style="font-weight:normal;">TEST SOCKET INDEX</td><td>0</td></tr><tr><td style="font-weight:normal;">SERIAL NUMBER</td><td>01</td></tr><tr><td style="font-weight:normal;">DATE</td><td>Saturday, November 28, 2026</td></tr><tr><td style="font-weight:normal;">TIME</td><td>21:54:04</td></tr><tr><td style="font-weight:normal;">OPERATOR</td><td>administrator</td></tr><tr><td style="font-weight:normal;">EXECUTION TIME</td><td>117.785 seconds						
+						</td></tr><tr><td style="font-weight:normal;">NUMBER OF RESULTS</td><td>21</td></tr><tr><td style="font-weight:normal;">UUT RESULT</td><td style="color:#008000;">Passed</td></tr></table><br><hr class="headerSeparator"><span style="font-size:70%;font-weight:normal;"><img onclick="expandCollapseAll(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="MainSequence_IDMN0IEVE1DTDULDTGYNCHEKHWDNN2U04JXG0NGTBC0CUHMUDAP1JG" id="MainSequence_IDMN0IEVE1DTDULDTGYNCHEKHWDNN2U04JXG0NGTBC0CUHMUDAP1JGimg"/>
+				Expand / Collapse MainSequence
+				</span><br><br><div class="expanded" id="MainSequence_IDMN0IEVE1DTDULDTGYNCHEKHWDNN2U04JXG0NGTBC0CUHMUDAP1JG"><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+			Begin Sequence: MainSequence
+			</span><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId152"></a>Describe Example to User </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">ButtonHit</td><td colspan="7">1</td></tr><tr><td><a name="ResultId157"></a>Set Chamber Temperature </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId162"></a><img onclick="expandCollapse(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="IDPQU0CJVICP1EHN23OXR4A0RTVERICXUZSC32DQLUTHA14V51EPF"/>Pulse Test</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><div class="expanded" id="IDPQU0CJVICP1EHN23OXR4A0RTVERICXUZSC32DQLUTHA14V51EPF"><span style="margin-left:60px;font-size:70%;font-weight:normal;">Begin Sequence: PulseTest</span><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:60px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId167"></a>Enter Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId168"></a>Setup Pulse Test for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId169"></a>Connect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId170"></a>File Pulse 0</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5.475537821881e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId171"></a>File Pulse 1</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5.640747767546e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId172"></a>File Pulse 2</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">8.358980612402e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId173"></a>File Pulse 3</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">4.612305657753e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId174"></a>File Pulse 4</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">6.083160984816e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId175"></a>File Pulse 5</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">3.405909629395e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId176"></a>Verify UUT Pulse Response</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">PassFail</td><td colspan="7">True</td></tr><tr><td><a name="ResultId177"></a>Disconnect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId178"></a>Exit Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId212"></a>Exit Batch Synchronization</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId217"></a>Cleanup for Pulse Test </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">End Sequence: PulseTest</span><br><br></div><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId223"></a>Get Start Time </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId224"></a>Frequency Sweep</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">7997.416258112</td><td>hertz</td><td></td><td style="text-align:right;">5000</td><td style="text-align:right;">8200</td><td style="text-align:center;">GELE(>= <=)</td></tr><tr><td><a name="ResultId228"></a>Get End Time </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId234"></a>Display Frequency Response Test Time </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">ButtonHit</td><td colspan="7">1</td></tr></table><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+							
+			End Sequence: MainSequence
+			</span></div><h2 style="font-weight:normal;">END UUT REPORT</h2><hr class="uutSeparator"><h2 style="font-weight:normal;">UUT REPORT</h2><a name="1-2026-11-28T21:54:04.788"></a><table class="uutTable"><tr><td style="font-weight:normal;">STATION ID</td><td>LAPTOP-RKO6PJEM</td></tr><tr><td style="font-weight:normal;">BATCH SERIAL NUMBER</td><td>B0</td></tr><tr><td style="font-weight:normal;">TEST SOCKET INDEX</td><td>1</td></tr><tr><td style="font-weight:normal;">SERIAL NUMBER</td><td>02</td></tr><tr><td style="font-weight:normal;">DATE</td><td>Saturday, November 28, 2026</td></tr><tr><td style="font-weight:normal;">TIME</td><td>21:54:04</td></tr><tr><td style="font-weight:normal;">OPERATOR</td><td>administrator</td></tr><tr><td style="font-weight:normal;">EXECUTION TIME</td><td>117.767 seconds						
+						</td></tr><tr><td style="font-weight:normal;">NUMBER OF RESULTS</td><td>21</td></tr><tr><td style="font-weight:normal;">UUT RESULT</td><td style="color:#008000;">Passed</td></tr></table><br><hr class="headerSeparator"><span style="font-size:70%;font-weight:normal;"><img onclick="expandCollapseAll(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="MainSequence_IDEX0TL2L1B43E02PFCUNDEES3LUFFKNL0QQBUMFIW3XD0SPW4MHF" id="MainSequence_IDEX0TL2L1B43E02PFCUNDEES3LUFFKNL0QQBUMFIW3XD0SPW4MHFimg"/>
+				Expand / Collapse MainSequence
+				</span><br><br><div class="expanded" id="MainSequence_IDEX0TL2L1B43E02PFCUNDEES3LUFFKNL0QQBUMFIW3XD0SPW4MHF"><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+			Begin Sequence: MainSequence
+			</span><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId154"></a>Describe Example to User</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId158"></a>Set Chamber Temperature</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId161"></a><img onclick="expandCollapse(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="IDECF454RTHP12EYAMTVAXTLPKBKSDTWOQFEGGL1MYW2B0DFMVISDF"/>Pulse Test</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><div class="expanded" id="IDECF454RTHP12EYAMTVAXTLPKBKSDTWOQFEGGL1MYW2B0DFMVISDF"><span style="margin-left:60px;font-size:70%;font-weight:normal;">Begin Sequence: PulseTest</span><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:60px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId164"></a>Enter Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId179"></a>Setup Pulse Test for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId180"></a>Connect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId181"></a>File Pulse 0</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">9.951075643761e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId182"></a>File Pulse 1</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">1.281495535092e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId183"></a>File Pulse 2</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">6.717961224804e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId184"></a>File Pulse 3</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">8.224611315505e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId185"></a>File Pulse 4</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">2.166321969632e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId186"></a>File Pulse 5</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5.81181925879e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId187"></a>Verify UUT Pulse Response</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">PassFail</td><td colspan="7">True</td></tr><tr><td><a name="ResultId188"></a>Disconnect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId189"></a>Exit Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId215"></a>Exit Batch Synchronization</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId219"></a>Cleanup for Pulse Test</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">End Sequence: PulseTest</span><br><br></div><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId222"></a>Get Start Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId227"></a>Frequency Sweep</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">7997.414427653</td><td>hertz</td><td></td><td style="text-align:right;">5000</td><td style="text-align:right;">8200</td><td style="text-align:center;">GELE(>= <=)</td></tr><tr><td><a name="ResultId231"></a>Get End Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId235"></a>Display Frequency Response Test Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+							
+			End Sequence: MainSequence
+			</span></div><h2 style="font-weight:normal;">END UUT REPORT</h2><hr class="uutSeparator"><h2 style="font-weight:normal;">UUT REPORT</h2><a name="2-2026-11-28T21:54:04.790"></a><table class="uutTable"><tr><td style="font-weight:normal;">STATION ID</td><td>LAPTOP-RKO6PJEM</td></tr><tr><td style="font-weight:normal;">BATCH SERIAL NUMBER</td><td>B0</td></tr><tr><td style="font-weight:normal;">TEST SOCKET INDEX</td><td>2</td></tr><tr><td style="font-weight:normal;">SERIAL NUMBER</td><td>03</td></tr><tr><td style="font-weight:normal;">DATE</td><td>Saturday, November 28, 2026</td></tr><tr><td style="font-weight:normal;">TIME</td><td>21:54:04</td></tr><tr><td style="font-weight:normal;">OPERATOR</td><td>administrator</td></tr><tr><td style="font-weight:normal;">EXECUTION TIME</td><td>117.784 seconds						
+						</td></tr><tr><td style="font-weight:normal;">NUMBER OF RESULTS</td><td>21</td></tr><tr><td style="font-weight:normal;">UUT RESULT</td><td style="color:#FF0000;">Failed</td></tr></table><br><br><table class="criticalFailureTable"><tr><th colspan="3">FAILURE CHAIN</th></tr><tr><th>STEP</th><th>SEQUENCE</th><th>SEQUENCE FILE</th></tr><tr><td><a href="#ResultId225" onclick="expandAllTables(event);" class="IDGIY0S1UHXIA3EXXXD4ZEVJ5XFBGJG35B1YHCULQQ4EWY4VVZUFB">Frequency Sweep</a></td><td>MainSequence</td><td>BatchUUT.seq</td></tr></table><br><hr class="headerSeparator"><span style="font-size:70%;font-weight:normal;"><img onclick="expandCollapseAll(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="MainSequence_IDGIY0S1UHXIA3EXXXD4ZEVJ5XFBGJG35B1YHCULQQ4EWY4VVZUFB" id="MainSequence_IDGIY0S1UHXIA3EXXXD4ZEVJ5XFBGJG35B1YHCULQQ4EWY4VVZUFBimg"/>
+				Expand / Collapse MainSequence
+				</span><br><br><div class="expanded" id="MainSequence_IDGIY0S1UHXIA3EXXXD4ZEVJ5XFBGJG35B1YHCULQQ4EWY4VVZUFB"><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+			Begin Sequence: MainSequence
+			</span><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId155"></a>Describe Example to User</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId156"></a>Set Chamber Temperature</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId160"></a><img onclick="expandCollapse(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="IDTJVJCU0ONKQACVXFZDHDGZ22VBXC5FDJB2IDRSISE25213CMXH0B"/>Pulse Test</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><div class="expanded" id="IDTJVJCU0ONKQACVXFZDHDGZ22VBXC5FDJB2IDRSISE25213CMXH0B"><span style="margin-left:60px;font-size:70%;font-weight:normal;">Begin Sequence: PulseTest</span><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:60px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId165"></a>Enter Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId190"></a>Setup Pulse Test for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId191"></a>Connect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId192"></a>File Pulse 0</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5.575984897984e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId193"></a>File Pulse 1</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">4.614129665524e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId194"></a>File Pulse 2</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5.081396253677e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId195"></a>File Pulse 3</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">3.603076606346e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId196"></a>File Pulse 4</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">4.028939845596e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId197"></a>File Pulse 5</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">3.284314165513e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId198"></a>Verify UUT Pulse Response</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">PassFail</td><td colspan="7">True</td></tr><tr><td><a name="ResultId199"></a>Disconnect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId200"></a>Exit Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId214"></a>Exit Batch Synchronization</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId218"></a>Cleanup for Pulse Test</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">End Sequence: PulseTest</span><br><br></div><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId220"></a>Get Start Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId225"></a>Frequency Sweep</td><td style="color:#FF0000;text-align:center;"><b>Failed</b></td><td style="text-align:right;">9599.237530118</td><td>hertz</td><td></td><td style="text-align:right;">5000</td><td style="text-align:right;">8200</td><td style="text-align:center;">GELE(>= <=)</td></tr><tr><td><a name="ResultId229"></a>Get End Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId232"></a>Display Frequency Response Test Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+							
+			End Sequence: MainSequence
+			</span></div><h2 style="font-weight:normal;">END UUT REPORT</h2><hr class="uutSeparator"><h2 style="font-weight:normal;">UUT REPORT</h2><a name="3-2026-11-28T21:54:04.790"></a><table class="uutTable"><tr><td style="font-weight:normal;">STATION ID</td><td>LAPTOP-RKO6PJEM</td></tr><tr><td style="font-weight:normal;">BATCH SERIAL NUMBER</td><td>B0</td></tr><tr><td style="font-weight:normal;">TEST SOCKET INDEX</td><td>3</td></tr><tr><td style="font-weight:normal;">SERIAL NUMBER</td><td>04</td></tr><tr><td style="font-weight:normal;">DATE</td><td>Saturday, November 28, 2026</td></tr><tr><td style="font-weight:normal;">TIME</td><td>21:54:04</td></tr><tr><td style="font-weight:normal;">OPERATOR</td><td>administrator</td></tr><tr><td style="font-weight:normal;">EXECUTION TIME</td><td>117.769 seconds						
+						</td></tr><tr><td style="font-weight:normal;">NUMBER OF RESULTS</td><td>21</td></tr><tr><td style="font-weight:normal;">UUT RESULT</td><td style="color:#008000;">Passed</td></tr></table><br><hr class="headerSeparator"><span style="font-size:70%;font-weight:normal;"><img onclick="expandCollapseAll(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="MainSequence_IDZ5JGEDMPYX2EDA5BKHOQDAZWTEREFX1WBFEXCBIRVO0PTDI24EAB" id="MainSequence_IDZ5JGEDMPYX2EDA5BKHOQDAZWTEREFX1WBFEXCBIRVO0PTDI24EABimg"/>
+				Expand / Collapse MainSequence
+				</span><br><br><div class="expanded" id="MainSequence_IDZ5JGEDMPYX2EDA5BKHOQDAZWTEREFX1WBFEXCBIRVO0PTDI24EAB"><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+			Begin Sequence: MainSequence
+			</span><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId153"></a>Describe Example to User</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId159"></a>Set Chamber Temperature</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId163"></a><img onclick="expandCollapse(event)" alt="Expand/Collapse" src="C:/Program Files (x86)/National Instruments/TestStand 2026/Components/Models/TestStandModels/ATML/StyleSheets/minus.png" class="IDP15DNCLGC0X3JBQ2B1KHWMMFSL33RRXDAGPRIIF3LSIRJ4IOMD5C"/>Pulse Test</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><div class="expanded" id="IDP15DNCLGC0X3JBQ2B1KHWMMFSL33RRXDAGPRIIF3LSIRJ4IOMD5C"><span style="margin-left:60px;font-size:70%;font-weight:normal;">Begin Sequence: PulseTest</span><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">C:\Users\Public\Documents\National Instruments\TestStand 2026 (32-bit)\Tutorial\BatchUUT.seq</span><br><br><table  class="stepTable" style="margin-left:60px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId166"></a>Enter Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId201"></a>Setup Pulse Test for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId202"></a>Connect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId203"></a>File Pulse 0</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">1.051522719865e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId204"></a>File Pulse 1</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">9.25487743307e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId205"></a>File Pulse 2</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">3.440376866079e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId206"></a>File Pulse 3</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">7.215382264098e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId207"></a>File Pulse 4</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">9.112100830412e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId208"></a>File Pulse 5</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5.690223794908e-06</td><td>second</td><td></td><td></td><td></td><td style="text-align:center;">LOG</td></tr><tr><td><a name="ResultId209"></a>Verify UUT Pulse Response</td><td style="color:#008000;text-align:center;">Passed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">PassFail</td><td colspan="7">True</td></tr><tr><td><a name="ResultId210"></a>Disconnect Switch for Current UUT </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId211"></a>Exit Batch Synchronization </td><td style="color:#008000;text-align:center;">Done</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="visible level:1 state:1"><td colspan="8" style="font-weight:500;padding-left:15px;">TestResults/Data</td></tr><tr class="visible level:2 state:1"><td style="vertical-align:top;  padding-left:30px;">TimeoutOccurred</td><td colspan="7">False</td></tr><tr><td><a name="ResultId213"></a>Exit Batch Synchronization</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId216"></a>Cleanup for Pulse Test</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:60px;font-size:70%;font-weight:normal;">End Sequence: PulseTest</span><br><br></div><table  class="stepTable" style="margin-left:20px;"><tr><td rowspan="2" valign="bottom" style="text-align:center;" width="30%">
+				STEP
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="6%">
+				STATUS
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="10%">
+				MEASUREMENT
+			</td><td rowspan="2" valign="bottom" style="text-align:center;" width="5%">
+				UNITS
+			</td><td colspan="4" style="text-align:center;" width="33%">
+				LIMITS
+			</td></tr><tr><td width="10%" style="text-align:center;">
+				NOMINAL VALUE
+			</td><td width="14%" style="text-align:center;">
+				LOW LIMIT
+			</td><td width="14%" style="text-align:center;">
+				HIGH LIMIT
+			</td><td width="10%" style="text-align:center; white-space:nowrap;">
+				COMPARISON TYPE
+			</td></tr><tr><td><a name="ResultId221"></a>Get Start Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId226"></a>Frequency Sweep</td><td style="color:#008000;text-align:center;">Passed</td><td style="text-align:right;">5200.012252842</td><td>hertz</td><td></td><td style="text-align:right;">5000</td><td style="text-align:right;">8200</td><td style="text-align:center;">GELE(>= <=)</td></tr><tr><td><a name="ResultId230"></a>Get End Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a name="ResultId233"></a>Display Frequency Response Test Time</td><td style="color:#B98028;text-align:center;">Skipped</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br><span style="margin-left:20px;font-size:70%;font-weight:normal;">
+							
+			End Sequence: MainSequence
+			</span></div><h2 style="font-weight:normal;">END UUT REPORT</h2><hr class="uutSeparator"><script type="text/javascript">
+					try {
+						window.cefQuery({
+							request: 'Expand',
+							onSuccess: function(response) {
+							  expandAll();
+							},
+							onFailure: function(error_code, error_message) {expandAll();}
+						});
+						expandAll();
+					}
+					catch (err) {
+						// Do nothing
+					}
+				</script></body></html>
